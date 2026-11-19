@@ -1,428 +1,166 @@
-# 🩺 MedLink — AI-Powered Healthcare Assistant
+# 🩺 MedLink: AI-Powered Healthcare Assistant
 
-MedLink is an AI-driven healthcare platform designed to make healthcare access simpler and more convenient. It helps users understand their symptoms, discover suitable doctors, and manage appointments through a modern and user-friendly interface.
+MedLink is a web application that makes healthcare access simpler. Users can describe their symptoms in plain language to get general guidance, find doctors by specialty, and book appointments, all from one dashboard.
 
-The platform combines an AI-powered symptom checker with doctor discovery and appointment management to provide users with a centralized healthcare experience.
+**Live demo:** https://medlink-eight-liard.vercel.app
 
----
-
-## 🚀 Features
-
-### 🤖 AI Symptom Checker
-
-* Users can describe their symptoms in natural language.
-* Provides preliminary health-related guidance.
-* Helps users understand possible conditions.
-* Designed to assist users before consulting a healthcare professional.
-
-### 👨‍⚕️ Doctor Discovery
-
-* Search and discover doctors based on available information.
-* Browse doctor profiles and relevant details.
-* Uses healthcare/doctor datasets to support doctor discovery.
-
-### 📅 Appointment Booking
-
-* Users can find suitable doctors and book appointments.
-* Appointment information can be managed through the platform.
-* Provides a streamlined booking experience.
-
-### 🔐 Authentication
-
-* Secure user registration and login.
-* Protected user functionality.
-* Authentication-based access to personalized features.
-
-### 📊 User Dashboard
-
-* Centralized dashboard for accessing healthcare features.
-* View relevant user information and appointments.
-* Easy navigation between different sections of the platform.
-
-### 🎨 Modern UI
-
-* Responsive and clean interface.
-* Built with React and Tailwind CSS.
-* Consistent healthcare-focused design system.
+> **Disclaimer:** MedLink is for informational and educational purposes only. It does not provide medical diagnoses and does not replace professional medical advice.
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-### Frontend
-
-* React.js
-* Tailwind CSS
-* JavaScript
-* HTML5
-* CSS3
-
-### Backend
-
-* Node.js
-* Express.js
-* REST API
-
-### Database
-
-* MongoDB
-
-### AI & Data
-
-* AI-powered symptom analysis
-* Doctor/healthcare datasets
-* NHRR doctor dataset
-* Kaggle healthcare datasets
-
-### Tools
-
-* Git
-* GitHub
-* Postman
-* VS Code
+- **AI Symptom Checker:** Users describe symptoms in natural language and receive preliminary, general information. `[VERIFY: which AI provider or model is used]`
+- **Doctor Discovery:** Search and browse doctor profiles by name, specialization, and location. `[VERIFY: data source, e.g., seeded sample data or the NHRR dataset]`
+- **Appointment Booking:** Select a doctor, choose a time slot, and submit booking details. `[VERIFY: list of fields collected]`
+- **Appointment Management:** View and manage your bookings from the dashboard.
+- **Authentication:** Register and log in with JWT-based authentication. Protected pages and API routes require a valid session.
+- **Responsive UI:** Built with Tailwind CSS to work on desktop, tablet, and mobile.
 
 ---
 
-## 🏗️ Project Architecture
+## Tech Stack
 
-```text
-                    ┌─────────────────────┐
-                    │      User           │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │   React Frontend    │
-                    │  + Tailwind CSS     │
-                    └──────────┬──────────┘
-                               │
-                         REST API Calls
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │   Node.js +         │
-                    │   Express Backend   │
-                    └──────────┬──────────┘
-                         ┌─────┴─────┐
-                         │           │
-                         ▼           ▼
-                ┌─────────────┐ ┌─────────────┐
-                │  MongoDB    │ │ AI / Health │
-                │  Database   │ │   Data      │
-                └─────────────┘ └─────────────┘
+- **Frontend:** Next.js, React, Tailwind CSS, JavaScript `[VERIFY: JavaScript or TypeScript]`
+- **Backend:** Next.js API routes `[VERIFY: or a separate Express server]`
+- **Database:** MongoDB (Mongoose) `[VERIFY: ODM used]`
+- **Authentication:** JSON Web Tokens (JWT)
+- **Deployment:** Vercel (app), MongoDB Atlas (database)
+
+---
+
+## Project Structure
+
 ```
-
----
-
-## 📁 Project Structure
-
-```text
 MedLink/
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── hooks/
-│   │   ├── assets/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── package.json
-│   └── README.md
-│
-├── backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   ├── config/
-│   ├── server.js
-│   └── package.json
-│
+├── app/              # Next.js App Router pages and API routes
+├── components/       # Reusable UI components
+├── hooks/            # Custom React hooks
+├── lib/              # Database connection, auth helpers, utilities
+├── public/           # Static assets
+├── styles/           # Global styles
+├── types/            # Type definitions
+├── components.json   # UI component configuration
+├── next.config.mjs   # Next.js configuration
+├── postcss.config.mjs
+├── tsconfig.json
+├── package.json
 └── README.md
 ```
 
+`[VERIFY: this tree against your repo. Add or remove folders such as models/ or middleware/ to match the code.]`
+
 ---
 
-## ⚙️ Installation & Setup
+## Prerequisites
 
-### 1. Clone the Repository
+- Node.js 18 or later
+- npm
+- A MongoDB database (local or MongoDB Atlas)
+- `[VERIFY: an AI provider API key, if the symptom checker uses one]`
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_MEDLINK_REPOSITORY.git
-```
-
-### 2. Navigate to the Project
-
-```bash
+git clone https://github.com/Ansh-choudhary08/MedLink.git
 cd MedLink
 ```
 
-### 3. Install Frontend Dependencies
+### 2. Install dependencies
 
 ```bash
-cd frontend
 npm install
 ```
 
-### 4. Install Backend Dependencies
+### 3. Set up environment variables
 
-Open another terminal:
-
-```bash
-cd backend
-npm install
-```
-
----
-
-## 🔐 Environment Variables
-
-Create a `.env` file inside the backend directory.
+Create a `.env.local` file in the project root:
 
 ```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-CLIENT_URL=your_frontend_url
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+# [VERIFY: add any other variables your code reads, such as an AI API key]
 ```
 
-Do not commit your `.env` file to GitHub.
+Never commit this file. Make sure `.env*` is listed in `.gitignore`.
 
-Make sure `.env` is included in `.gitignore`:
-
-```text
-.env
-node_modules
-```
-
----
-
-## ▶️ Running the Application
-
-### Start Backend
+### 4. Run the development server
 
 ```bash
-cd backend
 npm run dev
 ```
 
-or:
-
-```bash
-npm start
-```
-
-Backend will run on:
-
-```text
-http://localhost:5000
-```
-
-### Start Frontend
-
-```bash
-cd frontend
-npm run dev
-```
-
-Frontend will run on:
-
-```text
-http://localhost:5173
-```
+Open http://localhost:3000 in your browser.
 
 ---
 
-## 🔄 Application Flow
+## Scripts
 
-```text
-User
-  │
-  ▼
-Login / Register
-  │
-  ▼
-Dashboard
-  │
-  ├──────────────► AI Symptom Checker
-  │                      │
-  │                      ▼
-  │                Symptom Analysis
-  │
-  ├──────────────► Doctor Discovery
-  │                      │
-  │                      ▼
-  │                Doctor Profiles
-  │                      │
-  │                      ▼
-  │                Book Appointment
-  │
-  └──────────────► Appointments
-```
+| Command         | Description                     |
+| --------------- | ------------------------------- |
+| `npm run dev`   | Start the development server    |
+| `npm run build` | Create a production build       |
+| `npm run start` | Run the production build        |
+| `npm run lint`  | Run the linter `[VERIFY: exists in package.json]` |
 
 ---
 
-## 🧠 AI Symptom Checker
+## API Overview
 
-The symptom checker allows users to enter their symptoms using natural language.
+`[VERIFY: list your actual routes. Example format below.]`
 
-The system processes the provided symptoms and generates preliminary information that can help users better understand their situation.
-
-> **Disclaimer:** MedLink is intended for informational and educational purposes only. It does not provide a medical diagnosis and should not replace professional medical advice.
-
----
-
-## 👨‍⚕️ Doctor Discovery
-
-MedLink uses healthcare-related datasets to support doctor discovery.
-
-The platform can provide information such as:
-
-* Doctor name
-* Medical specialization
-* Location
-* Hospital/clinic information
-* Available doctor details
-
-The project uses publicly available healthcare datasets, including the **NHRR doctor dataset** and relevant Kaggle datasets.
+| Method | Endpoint                 | Description                  | Auth required |
+| ------ | ------------------------ | ---------------------------- | ------------- |
+| POST   | `/api/auth/register`     | Create a new account         | No            |
+| POST   | `/api/auth/login`        | Log in and receive a JWT     | No            |
+| GET    | `/api/doctors`           | List or search doctors       | No            |
+| GET    | `/api/doctors/[id]`      | Get a doctor's profile       | No            |
+| POST   | `/api/appointments`      | Book an appointment          | Yes           |
+| GET    | `/api/appointments`      | List the user's appointments | Yes           |
+| POST   | `/api/symptoms`          | Analyze symptoms             | `[VERIFY]`    |
 
 ---
 
-## 📅 Appointment Management
+## Deployment
 
-Users can:
-
-1. Search for a suitable doctor.
-2. View doctor information.
-3. Select an appointment.
-4. Submit booking details.
-5. Manage their appointments through the platform.
+- **Frontend and API:** Deploy to Vercel by importing the GitHub repository and adding the environment variables in the project settings.
+- **Database:** Use MongoDB Atlas and add your Vercel deployment's IP range or allow access from anywhere for testing.
 
 ---
 
-## 🎨 Design System
+## Security
 
-MedLink follows a clean healthcare-oriented visual design.
-
-### Color Palette
-
-| Color           | Hex       |
-| --------------- | --------- |
-| White           | `#FFFFFF` |
-| Mindaro         | `#E4EE79` |
-| Dark Slate Gray | `#273B37` |
-| Timberwolf      | `#CBD2CE` |
-
-The interface uses these colors to maintain a professional, accessible, and modern healthcare experience.
+- Passwords are hashed before storage `[VERIFY: bcrypt or similar]`
+- JWT-based authentication protects private routes and API endpoints
+- Secrets are stored in environment variables, not in source code
+- `.env` files are excluded from version control
 
 ---
 
-## 🔒 Security
+## Future Improvements
 
-The application implements authentication and protected API functionality.
-
-Security considerations include:
-
-* Password protection
-* JWT-based authentication
-* Protected routes
-* Environment variables for sensitive credentials
-* MongoDB security
-* CORS configuration
-* `.env` excluded from version control
+- Real-time doctor availability
+- Video consultations
+- Patient medical history and report uploads
+- Appointment reminders by email or SMS
+- Doctor reviews and ratings
+- Location-based doctor recommendations
 
 ---
 
-## 📱 Responsive Design
-
-MedLink is designed to work across different screen sizes:
-
-* 💻 Desktop
-* 📱 Mobile
-* 📟 Tablet
-
-The UI is built using responsive Tailwind CSS utilities.
-
----
-
-## 🌐 Deployment
-
-The application can be deployed using platforms such as:
-
-### Frontend
-
-* Vercel
-* Netlify
-
-### Backend
-
-* Render
-
-### Database
-
-* MongoDB Atlas
-
----
-
-## 🔮 Future Improvements
-
-* Real-time doctor availability
-* Video consultation
-* Online prescription management
-* Medical report uploads
-* Patient medical history
-* Emergency healthcare assistance
-* Improved AI symptom analysis
-* Doctor reviews and ratings
-* Email/SMS appointment reminders
-* Advanced doctor filtering
-* Location-based doctor recommendations
-
----
-
-## 🎯 Project Goals
-
-The primary goals of MedLink are to:
-
-* Improve accessibility to healthcare information.
-* Help users find suitable doctors more easily.
-* Provide preliminary symptom-related guidance.
-* Simplify appointment booking.
-* Create a centralized digital healthcare experience.
-* Demonstrate the practical use of AI and full-stack web development.
-
----
-
-## 👨‍💻 Developer
+## Author
 
 **Ansh Choudhary**
+B.Tech, Computer Science Engineering
 
-B.Tech — Computer Science Engineering
-
-### Technologies
-
-```text
-React.js
-Tailwind CSS
-Node.js
-Express.js
-MongoDB
-REST APIs
-AI Integration
-Git & GitHub
-```
+Connect: [LinkedIn](https://www.linkedin.com/) · [GitHub](https://github.com/Ansh-choudhary08)
 
 ---
 
-## ⭐ Support
+## License
 
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
-
----
-
-## 📄 License
-
-This project is developed for educational and demonstration purposes.
+This project was developed for educational and demonstration purposes.
