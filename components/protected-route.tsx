@@ -12,7 +12,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) {
-  const { user, isLoading } = useAuth()
+  const { user, loading: isLoading } = useAuth()
   const router = useRouter()
 
   useEffect(() => {

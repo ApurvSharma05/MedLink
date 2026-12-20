@@ -52,7 +52,7 @@ export async function POST(req: Request) {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    model: "openai/gpt-oss-20b",
+                    model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
                     messages: [
                         {
                             role: "system",
@@ -75,19 +75,15 @@ If the question is not about health, symptoms, conditions, treatments, or medica
                         },
                     ],
                     temperature: 0.3,
-                    max_tokens: 200,
+                    max_tokens: 1024,
                 }),
             }
         );
 
         if (!groqRes.ok) {
-            const errText = await groqRes.text();
-            console.error("❌ Groq API failed:", groqRes.status, errText);
-
             return NextResponse.json(
                 {
                     error: "Groq API error",
-                    details: errText,
                     statusCode: groqRes.status
                 },
                 { status: 500 }
@@ -105,14 +101,7 @@ If the question is not about health, symptoms, conditions, treatments, or medica
 
         return NextResponse.json({ response: text });
 
-    } catch (error: any) {
-        console.error("❌ Server Error:", error.message);
-        return NextResponse.json(
-            {
-                error: "Internal server error",
-                message: error.message
-            },
-            { status: 500 }
-        );
+    } catch {
+        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }

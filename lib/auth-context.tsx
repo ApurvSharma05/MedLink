@@ -14,6 +14,7 @@ type SignupRole = "patient" | "doctor";
 
 // Mocking the Firebase User interface to avoid breaking other components
 export interface User {
+  role: SignupRole;
   uid: string;
   email: string | null;
   displayName: string | null;
@@ -47,7 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const storedUser = localStorage.getItem("medlink_user");
     if (storedUser) {
-      setUser(JSON.parse(storedUser));
+      const session = JSON.parse(storedUser);
+      const savedRole = JSON.parse(localStorage.getItem("medlink_user_role") || "null");
+      setUser({ ...session, role: session.role ?? (savedRole?.uid === session.uid ? savedRole.role : "patient") });
     }
     setLoading(false);
   }, []);
@@ -63,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     const newUser: User = {
+      role,
       uid: "mock-uid-" + Math.random().toString(36).substr(2, 9),
       email,
       displayName: name,
@@ -92,6 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // if (email !== "admin@medlink.com" || password !== "admin") throw new Error("Invalid credentials");
 
     const mockUser: User = {
+      role: "patient",
       uid: "mock-user-123",
       email,
       displayName: "Demo User",

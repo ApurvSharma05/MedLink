@@ -11,16 +11,6 @@ export async function GET() {
 
     return NextResponse.json({
         hasGroqKey: !!groqKey,
-        groqKeyLength: groqKey?.length || 0,
-        groqKeyPrefix: groqKey ? groqKey.substring(0, 10) + "..." : "NOT SET",
-        nodeEnv: process.env.NODE_ENV,
-        allEnvKeysWithGroq: Object.keys(process.env)
-            .filter(key => key.includes('GROQ') || key.includes('API'))
-            .map(key => ({
-                key,
-                hasValue: !!process.env[key],
-                length: process.env[key]?.length || 0
-            }))
     });
 }
 

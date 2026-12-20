@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 export async function GET() {
+    if (process.env.NODE_ENV === 'production') return new NextResponse(null, { status: 404 });
     try {
         const apiKey = process.env.GROQ_API_KEY;
 
@@ -20,32 +21,31 @@ export async function GET() {
                     "Authorization": `Bearer ${apiKey}`
                 },
                 body: JSON.stringify({
-                    model: "llama3-70b-8192",
+                    model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
                     messages: [
                         {
                             role: "user",
                             content: "Say hello in one word"
                         }
                     ],
-                    max_tokens: 10
+                    max_tokens: 512
                 })
             }
         );
 
         const data = await response.json();
 
-        console.log("Test Groq Response:", JSON.stringify(data, null, 2));
 
         if (!response.ok) {
             return NextResponse.json(
-                { success: false, error: data },
+                { success: false, error: "Groq request failed" },
                 { status: response.status }
             );
         }
 
         return NextResponse.json({
             success: true,
-            model: "llama3-70b-8192",
+            model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
             response: data,
         });
     } catch (error: any) {
